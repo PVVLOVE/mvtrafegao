@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1222">
+  <title>TrafegoMV — Resumo do dia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="resumo">
+  <header class="header no-print">
+    <a href="index.html" class="header__back" aria-label="Voltar">←</a>
+    <div class="header__title">Resumo do dia</div>
+  </header>
+
+  <main class="main">
+    <div class="print-only" style="text-align:center;margin-bottom:20px;padding-top:12px">
+      <h1 style="font-size:22px">TrafegoMV</h1>
+      <p style="color:#666;font-size:14px">Prestação de contas</p>
+    </div>
+
+    <p class="hint no-print" style="margin-bottom:16px">Resumo para prestação de contas. Escolha o dia e confira vendas e movimentações.</p>
+
+    <div class="field no-print">
+      <label class="label" for="data-resumo">Data do resumo</label>
+      <input type="date" class="input" id="data-resumo">
+    </div>
+    <div class="btn-row no-print" style="margin-bottom:16px;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn btn--primary" id="btn-save-cloud">☁️ Salvar online</button>
+      <button type="button" class="btn btn--secondary" id="btn-load-cloud">🔄 Carregar online</button>
+      <button type="button" class="btn btn--secondary" id="btn-export-db">📤 Exportar dados</button>
+      <button type="button" class="btn btn--ghost" id="btn-import-db">📥 Importar dados</button>
+      <button type="button" class="btn btn--secondary btn--small" id="btn-clear-resumo">🧹 Limpar resumo</button>
+      <input type="file" id="import-db-file" accept="application/json" hidden>
+    </div>
+    <button type="button" class="btn btn--secondary no-print" id="btn-imprimir" style="margin-bottom:16px">🖨️ Imprimir / salvar PDF</button>
+
+    <div id="conteudo"></div>
+  </main>
+
+  <nav class="nav no-print">
+    <div class="nav__inner">
+      <a href="index.html" class="nav-item" data-page="inicio"><span class="nav-item__icon">🏠</span>Início</a>
+      <a href="produtos.html" class="nav-item" data-page="produtos"><span class="nav-item__icon">📦</span>Produtos</a>
+      <a href="vender.html" class="nav-item" data-page="vender"><span class="nav-item__icon">🛒</span>Vender</a>
+      <a href="resumo.html" class="nav-item" data-page="resumo"><span class="nav-item__icon">📋</span>Resumo</a>
+    </div>
+  </nav>
+
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/resumo.js"></script>
+</body>
+</html>

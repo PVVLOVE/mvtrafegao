@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1222">
+  <title>TrafegoMV — Produtos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="produtos">
+  <header class="header">
+    <a href="index.html" class="header__back" aria-label="Voltar">←</a>
+    <div class="header__title">Produtos</div>
+  </header>
+
+  <main class="main">
+    <div class="search-wrap">
+      <input type="search" class="input search-input" id="search" placeholder="Buscar produto...">
+    </div>
+    <div class="btn-row" style="margin-bottom:16px;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn btn--gold" id="btn-novo">➕ Cadastrar novo produto</button>
+      <button type="button" class="btn btn--secondary" id="btn-save-cloud">☁️ Salvar online</button>
+      <button type="button" class="btn btn--secondary" id="btn-load-cloud">🔄 Carregar online</button>
+    </div>
+    <button type="button" class="btn btn--danger" id="btn-apagar-todos" style="margin-top:8px">🗑️ Apagar todos os produtos</button>
+    <div id="lista" style="margin-top:16px"></div>
+  </main>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <button type="button" class="modal__close" id="modal-fechar" aria-label="Fechar">×</button>
+      <h2 class="modal__title" id="modal-titulo">Novo produto</h2>
+      <form id="form-produto">
+        <input type="hidden" id="produto-id">
+        <div class="photo-upload">
+          <label class="photo-btn" id="photo-label">
+            <span class="photo-btn__icon" id="photo-placeholder">📷</span>
+            <span id="photo-text">Adicionar foto</span>
+            <img id="photo-preview" alt="" hidden>
+          </label>
+          <input type="file" id="photo-input" accept="image/*" capture="environment" hidden>
+          <p class="hint" style="margin-top:8px;text-align:center">Toque para tirar foto ou escolher da galeria</p>
+        </div>
+        <div class="field">
+          <label class="label" for="nome">Nome do produto *</label>
+          <input class="input" id="nome" required placeholder="Ex: Coca-Cola 2L">
+        </div>
+        <div class="field">
+          <label class="label" for="categoria">Categoria (opcional)</label>
+          <input class="input" id="categoria" placeholder="Ex: Refrigerantes">
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label class="label" for="preco">Preço de venda (cada un.) *</label>
+            <input class="input" id="preco" type="number" step="0.01" min="0" required placeholder="0,00">
+          </div>
+          <div class="field" id="field-estoque">
+            <label class="label" for="estoque">Quantidade em estoque</label>
+            <input class="input" id="estoque" type="number" min="0" value="0">
+          </div>
+        </div>
+        <div class="field" style="margin-top:8px">
+          <label class="label"><input type="checkbox" id="is-combo"> Criar combo</label>
+        </div>
+        <div id="combo-section" hidden>
+          <div class="field">
+            <label class="label" for="combo-product">Produto do combo</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <select class="input" id="combo-product" style="flex:1 1 180px"></select>
+              <input class="input" id="combo-qty" type="number" min="1" value="1" style="width:96px" placeholder="Qtd">
+            </div>
+          </div>
+          <button type="button" class="btn btn--secondary" id="btn-add-combo-item">Adicionar item ao combo</button>
+          <div id="combo-items-list" style="margin-top:16px"></div>
+          <div id="combo-stock-info" class="stock-calc stock-calc--info" hidden></div>
+        </div>
+        <div id="calc-cadastro" class="stock-calc stock-calc--info" hidden></div>
+        <button type="submit" class="btn btn--primary" id="btn-salvar">Cadastrar produto</button>
+      </form>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav-item" data-page="inicio"><span class="nav-item__icon">🏠</span>Início</a>
+      <a href="produtos.html" class="nav-item" data-page="produtos"><span class="nav-item__icon">📦</span>Produtos</a>
+      <a href="vender.html" class="nav-item" data-page="vender"><span class="nav-item__icon">🛒</span>Vender</a>
+      <a href="resumo.html" class="nav-item" data-page="resumo"><span class="nav-item__icon">📋</span>Resumo</a>
+    </div>
+  </nav>
+
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/produtos.js"></script>
+</body>
+</html>
